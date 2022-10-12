@@ -19,6 +19,12 @@ https://ost.51cto.com/posts/11591
 
 
 1.运行一个master容器
+
+[使用 docker-compose 範例](https://github.com/daniel-qa/Docker-Compose/blob/main/mysql_phpmyadmin/docker-compose.yml)
+
+* 创建master的复制账号
+
 ```
-docker run -d --name master -p 3307:3306 -eMYSQL_ROOT_PASSWORD=root mysql
+grant replication slave on *.* to 'wanger'@'%' identified by 'wanger';
 ```
+
