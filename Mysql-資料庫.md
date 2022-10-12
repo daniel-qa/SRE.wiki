@@ -37,6 +37,7 @@ Relay-log.info紀錄sql thread讀取relay log的進度。
 
 /etc/my.cnf
 
+p.s 注意資料權限要為 mysql:mysql
 ```
 [mysqld]
 server-id=1
