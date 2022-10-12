@@ -52,3 +52,41 @@ default-authentication-plugin=mysql_native_password
 create user 'rep'@'%' identified by 'rep';
 grant replication slave on *.* to 'rep'@'%';
 ```
+
+
+
+
+***
+# 問題處理
+
+## docker 安裝mysql 啟動報錯 mysql-bin.index not found (Errcode: 13 - Permission denied)
+
+### 問題分析
+
+```
+[mysqld]
+lower_case_table_names=1
+
+log-bin=/var/lib/mysql/mysql-bin
+binlog-format=ROW
+server_id=123456
+```
+
+
+看到報錯第一行File ‘./mysql-bin.index’ not found (Errcode: 13 - Permission denied)，知道是mysql使用者對[資料庫](https://www.796t.com/category.php?cid=15)目錄內的所有檔案不具有寫的許可權，按照常規的解決辦法是
+chown mysql:mysql -R /var/lib/mysql
+但是現在我是通過docker啟動的MySQL，就無法控制這個問題了
+
+### 解決辦法
+知道了原因，我想到的辦法是在第一次啟動時my.cnf不加入那三行，只保留下面的內容
+
+```
+[mysqld]
+lower_case_table_names=1
+```
+然後docker-compose start mysql啟動後執行下面的三步操作
+
+docker exec mysql bash -c "echo 'log-bin=/var/lib/mysql/mysql-bin' >> /etc/mysql/my.cnf"
+docker exec mysql bash -c "echo 'binlog-format=ROW' >> /etc/mysql/my.cnf"
+docker exec mysql bash -c "echo 'server_id=123456' >> /etc/mysql/my.cnf"
+通過這種辦法寫入後，在執行docker-compose restart mysql就不會再報錯，這時候查詢show variables like 'log_bin%'，binlog已經正常啟用
