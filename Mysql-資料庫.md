@@ -44,3 +44,10 @@ log-bin=/mysql/binlog/mybin
 
 default-authentication-plugin=mysql_native_password
 ```
+
+* 建立Replication使用者
+(我們會透過這個用戶來完成replication動作)
+```
+create user 'rep'@'%' identified by '密碼';
+grant replication slave on *.* to 'rep'@'%';
+```
