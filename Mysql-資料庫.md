@@ -85,8 +85,9 @@ chown mysql:mysql -R /var/lib/mysql
 lower_case_table_names=1
 ```
 然後docker-compose start mysql啟動後執行下面的三步操作
-
+```
 docker exec mysql bash -c "echo 'log-bin=/var/lib/mysql/mysql-bin' >> /etc/mysql/my.cnf"
 docker exec mysql bash -c "echo 'binlog-format=ROW' >> /etc/mysql/my.cnf"
 docker exec mysql bash -c "echo 'server_id=123456' >> /etc/mysql/my.cnf"
-通過這種辦法寫入後，在執行docker-compose restart mysql就不會再報錯，這時候查詢show variables like 'log_bin%'，binlog已經正常啟用
+```
+通過這種辦法寫入後，在執行 **docker-compose restart mysql**就不會再報錯，這時候查詢show variables like 'log_bin%'，binlog已經正常啟用
