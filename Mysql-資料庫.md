@@ -34,7 +34,9 @@ Relay-log.info紀錄sql thread讀取relay log的進度。
 [使用 docker-compose 範例](https://github.com/daniel-qa/Docker-Compose/blob/main/mysql_phpmyadmin/docker-compose.yml)
 
 * 在Master增添下列參數至my.cnf登入檔
+
 /etc/my.cnf
+
 ```
 [mysqld]
 server-id=1
