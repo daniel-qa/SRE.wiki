@@ -90,4 +90,4 @@ docker exec mysql bash -c "echo 'log-bin=/var/lib/mysql/mysql-bin' >> /etc/mysql
 docker exec mysql bash -c "echo 'binlog-format=ROW' >> /etc/mysql/my.cnf"
 docker exec mysql bash -c "echo 'server_id=123456' >> /etc/mysql/my.cnf"
 ```
-通過這種辦法寫入後，在執行 **docker-compose restart mysql**就不會再報錯，這時候查詢show variables like 'log_bin%'，binlog已經正常啟用
+通過這種辦法寫入後，在執行 **docker-compose restart mysql** 就不會再報錯，這時候查詢show variables like 'log_bin%'，binlog已經正常啟用
