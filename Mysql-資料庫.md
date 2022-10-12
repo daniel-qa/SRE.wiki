@@ -17,6 +17,7 @@ mysql 主从同步三种模式：异步复制、半同步复制、全同步复�
 ## 使用docker搭建MySQL主从复制
 https://ost.51cto.com/posts/11591
 
+![Mysql Replication 架構圖](https://github.com/daniel-qa/SRE/blob/master/PIC/Mysql_Replication.jpg?raw=true)
 
 1.运行一个master容器
 
