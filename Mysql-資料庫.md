@@ -22,9 +22,11 @@ https://ost.51cto.com/posts/11591
 
 [使用 docker-compose 範例](https://github.com/daniel-qa/Docker-Compose/blob/main/mysql_phpmyadmin/docker-compose.yml)
 
-* 创建master的复制账号
-
+* 建立Replication使用者
+(我們會透過這個用戶來完成replication動作)
 ```
-grant replication slave on *.* to 'wanger'@'%' identified by 'wanger';
+mysql> create user 'rep'@'%' identified by '密碼';
+mysql> grant replication slave on *.* to 'rep'@'%';
+       grant replication slave on *.* to 'wanger'@'%' identified by 'wanger';
 ```
 
