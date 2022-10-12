@@ -25,15 +25,20 @@ Relaylog與binlog檔案格式、內容都一樣，不同在於從庫在執行完
 Master.info紀錄i/o thread讀取binlog的進度。
 Relay-log.info紀錄sql thread讀取relay log的進度。
 
-1.运行一个master容器
 
+### 建立MySQL Replication
+
+* 首先必須先建立兩台MySQL Server完成，完成後開始設定MySQL Replication。
+
+(我們會透過這個用戶來完成replication動作)
 [使用 docker-compose 範例](https://github.com/daniel-qa/Docker-Compose/blob/main/mysql_phpmyadmin/docker-compose.yml)
 
-* 建立Replication使用者
-(我們會透過這個用戶來完成replication動作)
+* 在Master增添下列參數至my.cnf登入檔
+/etc/my.cnf
 ```
-mysql> create user 'rep'@'%' identified by '密碼';
-mysql> grant replication slave on *.* to 'rep'@'%';
-       grant replication slave on *.* to 'wanger'@'%' identified by 'wanger';
-```
+[mysqld]
+server-id=1
+log-bin=/mysql/binlog/mybin
 
+default-authentication-plugin=mysql_native_password
+```
