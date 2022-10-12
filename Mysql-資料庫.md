@@ -16,3 +16,9 @@ mysql 主从同步三种模式：异步复制、半同步复制、全同步复�
 
 ## 使用docker搭建MySQL主从复制
 https://ost.51cto.com/posts/11591
+
+
+1.运行一个master容器
+```
+docker run -d --name master -p 3307:3306 -eMYSQL_ROOT_PASSWORD=root mysql
+```
