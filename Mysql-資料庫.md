@@ -19,6 +19,12 @@ https://ost.51cto.com/posts/11591
 
 ![Mysql Replication 架構圖](https://github.com/daniel-qa/SRE/blob/master/PIC/Mysql_Replication.jpg?raw=true)
 
+在主庫(master)提交事務後會記錄在binlog中，之後主庫(master)傳送binlog到從庫(slave)的relaylog，從庫(slave)會開始做資料的變更操作。
+
+Relaylog與binlog檔案格式、內容都一樣，不同在於從庫在執行完relaylog的SQL之後，會自己刪除當前的relaylog，為了保證從庫crash重啟後I/O與SQL thread能知道從哪裡開始複製，MySQL會建立master.info和relay-log.info來記錄複製進度。
+Master.info紀錄i/o thread讀取binlog的進度。
+Relay-log.info紀錄sql thread讀取relay log的進度。
+
 1.运行一个master容器
 
 [使用 docker-compose 範例](https://github.com/daniel-qa/Docker-Compose/blob/main/mysql_phpmyadmin/docker-compose.yml)
