@@ -91,3 +91,18 @@ docker exec mysql bash -c "echo 'binlog-format=ROW' >> /etc/mysql/my.cnf"
 docker exec mysql bash -c "echo 'server_id=123456' >> /etc/mysql/my.cnf"
 ```
 通過這種辦法寫入後，在執行 **docker-compose restart mysql** 就不會再報錯，這時候查詢show variables like 'log_bin%'，binlog已經正常啟用
+
+
+
+
+***
+
+## Slave 設定 Master
+
+[CHANGE MASTER指令](https://dev.mysql.com/doc/refman/8.0/en/change-master-to.html]
+```
+CHANGE MASTER TO MASTER_HOST='192.168.0.233',
+			MASTER_PORT=8094,
+			MASTER_USER='slave',
+			MASTER_PASSWORD='123456';
+```
