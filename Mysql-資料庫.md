@@ -99,7 +99,7 @@ docker exec mysql bash -c "echo 'server_id=123456' >> /etc/mysql/my.cnf"
 
 ## Slave 設定 Master
 
-[CHANGE MASTER指令](https://dev.mysql.com/doc/refman/8.0/en/change-master-to.html]
+[CHANGE MASTER指令](https://dev.mysql.com/doc/refman/8.0/en/change-master-to.html)
 ```
 CHANGE MASTER TO MASTER_HOST='192.168.0.233',
 			MASTER_PORT=8094,
