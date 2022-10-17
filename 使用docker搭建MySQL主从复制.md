@@ -27,4 +27,23 @@ binlog-ignore-db=performation_schema
 binlog-ignore-db=sys
 ```
 
+4. 启动docker-compose 的 mysql服务
+
+5. 服务启动完毕后，创建用于同步的用户并授权
+
+> 创建的用户名称为slave密码为123456
+```
+CREATE USER 'slave' @'%' IDENTIFIED BY '123456';
+GRANT SELECT, REPLICATION SLAVE, REPLICATION CLIENT ON *.* TO 'slave' @'%';
+#刷新权限
+FLUSH PRIVILEGES;
+```
+
+6. 查看master状态信息
+```
+SHOW MASTER STATUS;
+#查看Mater数据有哪些slave
+```
+
+
 ## slave节点
