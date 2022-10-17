@@ -60,3 +60,16 @@ relay_log=relay-log
 #开启只读 意味着当前的数据库用作读，当然这也只会影响到非root的用户，如果使用root用户操作本库是不会有影响的
 read_only=ON
 ```
+
+* 设置完成后启动salve server，连接slave并关联master节点
+
+> MASTER_HOST：直接使用container_name
+> MASTER_LOG_FILE/MASTER_LOG_POS：直接使用安装master步骤中的最后一步的值，其实就是指定同步的bin-log文件名称和Offset
+```
+CHANGE MASTER TO
+MASTER_HOST='mysql-master',
+MASTER_USER='slave',
+MASTER_PASSWORD='123456',
+MASTER_LOG_FILE='mysql-bin.000001',
+MASTER_LOG_POS=154;
+```
