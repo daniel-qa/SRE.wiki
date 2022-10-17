@@ -61,7 +61,7 @@ read_only=ON
 
 * 设置完成后启动 salve server，连接slave并关联master节点
 
-> MASTER_HOST：直接使用container_name or IP
+> MASTER_HOST：直接使用container_name 或 IP
 ```
 CHANGE MASTER TO MASTER_HOST='192.168.0.233',
 			MASTER_PORT=8094,
