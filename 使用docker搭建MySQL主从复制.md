@@ -11,4 +11,20 @@
 * 注意：因为要把配置文件挂在到服务中去，所以要先把容器中的配置文件copy到宿主机上
 
 
+* 因为当前conf目录中的my.cnf还是个link，所以直接使用当前目录中的备份文件作为主要的配置文件
+```
+ $ mv my.cnf.fallback my.cnf
+```
+
+3. 修改配置文件my.cnf
+```
+[mysqld]
+log-bin=mysql-bin
+server-id=1
+expire-logs-days = 7
+binlog-ignore-db=information_schema
+binlog-ignore-db=performation_schema
+binlog-ignore-db=sys
+```
+
 ## slave节点
