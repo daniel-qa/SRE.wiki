@@ -1,6 +1,5 @@
 # 使用docker搭建MySQL主从复制
 
-
 ## Master节点
 1 .创建mysql文件夹并进入文件夹（文件夹名称mysql）
 2. 创建docker-compose文件内容如下
@@ -79,3 +78,7 @@ START SLAVE;
 ```
 SHOW SLAVE STATUS;
 ```
+
+
+## 验证
+在master上创建test数据库并创建user表，刷新查看salve库，出现了对应的库表
