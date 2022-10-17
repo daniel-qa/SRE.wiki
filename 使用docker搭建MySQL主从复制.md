@@ -43,6 +43,7 @@ FLUSH PRIVILEGES;
 ```
 SHOW MASTER STATUS;
 #查看Mater数据有哪些slave
+select * from information_schema.processlist as p where p.command = 'Binlog Dump'; 
 ```
 
 
