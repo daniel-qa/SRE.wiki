@@ -1,7 +1,7 @@
 # 使用docker搭建MySQL主从复制
 
 
-## master节点
+## Master节点
 1 .创建mysql文件夹并进入文件夹（文件夹名称mysql）
 
 2. 创建docker-compose文件内容如下
@@ -47,7 +47,16 @@ select * from information_schema.processlist as p where p.command = 'Binlog Dump
 ```
 
 
-## slave节点
+## Slave节点
 
 
 [docker-compose.yml](https://github.com/daniel-qa/SRE/blob/master/Database%20Manage/Mysql-Master-Slave/slave-db/docker-compose.yml)
+
+my.cnf添加的内容如下
+```
+[mysqld]
+server-id=2
+relay_log=relay-log
+#开启只读 意味着当前的数据库用作读，当然这也只会影响到非root的用户，如果使用root用户操作本库是不会有影响的
+read_only=ON
+```
