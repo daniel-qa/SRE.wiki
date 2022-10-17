@@ -71,3 +71,12 @@ CHANGE MASTER TO MASTER_HOST='192.168.0.233',
 			MASTER_USER='slave',
 			MASTER_PASSWORD='123456';
 ```
+
+* 管理完成后 启动salve
+```
+START SLAVE;
+```
+* 最后查看slave status
+```
+SHOW SLAVE STATUS;
+```
