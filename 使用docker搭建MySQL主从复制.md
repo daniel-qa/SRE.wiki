@@ -59,10 +59,9 @@ relay_log=relay-log
 read_only=ON
 ```
 
-* 设置完成后启动salve server，连接slave并关联master节点
+* 设置完成后启动 salve server，连接slave并关联master节点
 
-> MASTER_HOST：直接使用container_name
-> MASTER_LOG_FILE/MASTER_LOG_POS：直接使用安装master步骤中的最后一步的值，其实就是指定同步的bin-log文件名称和Offset
+> MASTER_HOST：直接使用container_name or IP
 ```
 CHANGE MASTER TO MASTER_HOST='192.168.0.233',
 			MASTER_PORT=8094,
