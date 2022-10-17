@@ -48,3 +48,6 @@ select * from information_schema.processlist as p where p.command = 'Binlog Dump
 
 
 ## slave节点
+
+
+[docker-compose.yml](https://github.com/daniel-qa/SRE/blob/master/Database%20Manage/Mysql-Master-Slave/slave-db/docker-compose.yml)
