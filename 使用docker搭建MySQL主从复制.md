@@ -66,10 +66,8 @@ read_only=ON
 > MASTER_HOST：直接使用container_name
 > MASTER_LOG_FILE/MASTER_LOG_POS：直接使用安装master步骤中的最后一步的值，其实就是指定同步的bin-log文件名称和Offset
 ```
-CHANGE MASTER TO
-MASTER_HOST='mysql-master',
-MASTER_USER='slave',
-MASTER_PASSWORD='123456',
-MASTER_LOG_FILE='mysql-bin.000001',
-MASTER_LOG_POS=154;
+CHANGE MASTER TO MASTER_HOST='192.168.0.233',
+			MASTER_PORT=8094,
+			MASTER_USER='slave',
+			MASTER_PASSWORD='123456';
 ```
