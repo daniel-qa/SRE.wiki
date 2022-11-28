@@ -65,7 +65,7 @@ read_only=ON
 > MASTER_HOST：直接使用container_name 或 IP
 ```
 CHANGE MASTER TO MASTER_HOST='192.168.0.233',
-			MASTER_PORT=8094,
+			MASTER_PORT=3306,
 			MASTER_USER='slave',
 			MASTER_PASSWORD='123456';
 ```
