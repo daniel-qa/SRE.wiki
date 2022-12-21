@@ -139,3 +139,4 @@ CHANGE MASTER TO MASTER_HOST='Master主機位置', MASTER_USER='主從架構使�
 ```
 show variables like 'log_bin';
 ```
+binary log是以mysql-bin开头的，然后点后面是binary log的序号。
