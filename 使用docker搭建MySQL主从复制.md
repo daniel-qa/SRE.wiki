@@ -132,3 +132,10 @@ CHANGE MASTER TO MASTER_HOST='Master主機位置', MASTER_USER='主從架構使�
 7. 重新啟動 Slave 輸入： start slave;
 8. 確認同步狀態： SHOW SLAVE STATUS\G，如果沒看到任何 Error 資訊，就代表成功囉！
 ```
+
+## 補充:
+***
+*在mysql数据库中，查看log_bin系统变量的设置
+```
+show variables like 'log_bin';
+```
