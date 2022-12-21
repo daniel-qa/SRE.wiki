@@ -110,3 +110,5 @@ server-uuid=ccc69a92-9419-11e5-9344-001c420b1b11
 $ rm /var/lib/mysql/auto.conf
 $ service mysqld restart
 ```
+***
+> handler error HA_ERR_FOUND_DUPP_KEY
