@@ -122,3 +122,4 @@ $ service mysqld restart
 登出，刪除 MySQL 資料夾內的 relay-bin 檔案與 binlog 檔案
 匯出 Master 資料庫，並同時取得當前 Master Binlog 檔案的名稱 mysql-bin.xxxxxx 與讀寫位置，輸入 SHOW MASTER STATUS\G 查詢，並記錄下來（如下圖）
 ```
+![](https://github.com/daniel-qa/SRE/blob/master/PIC/show_master_status.png?raw=true)
