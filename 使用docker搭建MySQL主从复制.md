@@ -89,8 +89,24 @@ SHOW SLAVE STATUS;
 > Fatal error: The slave I/O thread stops because master and slave have equal MySQL server UUIDs; these UUIDs must be different for replication to work. 
 ### 
 
-* master、slave 確定沒有重複後
+* master、slave 確定沒有重複
 ```
 show variables like 'server_id';
 ```
 
+* 檢查 auto.conf
+```
+$ vim /var/lib/mysql/auto.conf
+
+[auto]                                                                                                            
+server-uuid=ccc69a92-9419-11e5-9344-001c420b1b11
+```
+原因是因為在實作複寫機制的時候偷懶直接將 Master clone 虛擬機一份成 Slave 所以連裡面的資料都複製了！
+
+如果你是直接複製 /var/lib/mysql 到 Slave 也會有相同的問題
+
+解決的方式就是將 auto.conf 移除在重新啟動一次！
+```
+$ rm /var/lib/mysql/auto.conf
+$ service mysqld restart
+```
