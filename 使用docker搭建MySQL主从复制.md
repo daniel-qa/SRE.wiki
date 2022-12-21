@@ -82,3 +82,13 @@ SHOW SLAVE STATUS;
 
 ## 验证
 在master上创建test数据库并创建user表，刷新查看salve库，出现了对应的库表
+
+
+## 問題檢測
+***
+> Fatal error: The slave I/O thread stops because master and slave have equal MySQL server UUIDs; these UUIDs must be different for replication to work. 
+### 
+```
+show variables like 'server_id';
+```
+
