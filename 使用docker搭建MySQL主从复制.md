@@ -89,7 +89,7 @@ SHOW SLAVE STATUS;
 > Fatal error: The slave I/O thread stops because master and slave have equal MySQL server UUIDs; these UUIDs must be different for replication to work. 
 ### 
 
-* 1 master、slave 確定沒有重複後
+* master、slave 確定沒有重複後
 ```
 show variables like 'server_id';
 ```
