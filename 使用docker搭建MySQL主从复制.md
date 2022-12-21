@@ -117,10 +117,17 @@ $ service mysqld restart
 
 重置方式如下：
 ```
-使用 root 管理員角色登入，先把 MySQL Slave 停止，輸入 stop slave;
-重置 MySQL Slave，輸入 reset slave;
-登出，刪除 MySQL 資料夾內的 relay-bin 檔案與 binlog 檔案
-匯出 Master 資料庫，並同時取得當前 Master Binlog 檔案的名稱 mysql-bin.xxxxxx 與讀寫位置，
-輸入 SHOW MASTER STATUS\G 查詢，並記錄下來（如下圖）
+1. 使用 root 管理員角色登入，先把 MySQL Slave 停止，輸入 stop slave;
+2. 重置 MySQL Slave，輸入 reset slave;
+3. 登出，刪除 MySQL 資料夾內的 relay-bin 檔案與 binlog 檔案
+4. 匯出 Master 資料庫，並同時取得當前 Master Binlog 檔案的名稱 mysql-bin.xxxxxx 與讀寫位置，
+   輸入 SHOW MASTER STATUS\G 查詢，並記錄下來（如下圖）
 ```
 ![](https://github.com/daniel-qa/SRE/blob/master/PIC/show_master_status.png?raw=true)
+
+```
+5. 把資料庫匯出的檔案移至 Slave 主機，使用指令清除當前脫鉤的資料庫並重新匯入 Master 最新的資料庫版本。
+6. 匯入完成後，登入 Slave 的 MySQL 輸入指令： CHANGE MASTER TO MASTER_HOST='Master主機位置', MASTER_USER='主從架構使用者帳號', MASTER_PASSWORD='主從架構使用者密碼', MASTER_LOG_FILE='mysql-bin.檔案編號', MASTER_LOG_POS=檔案讀取序列號;
+7. 重新啟動 Slave 輸入： start slave;
+8. 確認同步狀態： SHOW SLAVE STATUS\G，如果沒看到任何 Error 資訊，就代表成功囉！
+```
