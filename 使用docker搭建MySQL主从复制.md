@@ -112,3 +112,13 @@ $ service mysqld restart
 ```
 ***
 > handler error HA_ERR_FOUND_DUPP_KEY
+
+解決辦法就是整個把這台 Slave 重置！
+
+重置方式如下：
+```
+使用 root 管理員角色登入，先把 MySQL Slave 停止，輸入 stop slave;
+重置 MySQL Slave，輸入 reset slave;
+登出，刪除 MySQL 資料夾內的 relay-bin 檔案與 binlog 檔案
+匯出 Master 資料庫，並同時取得當前 Master Binlog 檔案的名稱 mysql-bin.xxxxxx 與讀寫位置，輸入 SHOW MASTER STATUS\G 查詢，並記錄下來（如下圖）
+```
