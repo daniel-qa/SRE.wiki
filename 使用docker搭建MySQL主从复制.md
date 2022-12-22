@@ -133,9 +133,30 @@ CHANGE MASTER TO MASTER_HOST='Master主機位置', MASTER_USER='主從架構使�
 8. 確認同步狀態： SHOW SLAVE STATUS\G，如果沒看到任何 Error 資訊，就代表成功囉！
 ```
 ***
->                 Last_IO_Errno: 1236
-                Last_IO_Error: Got fatal error 1236 from master when reading data from binary log: 'Could not find first log file name in binary log index file'
-: 'Could not find first log file name in binary log index file'
+>Last_IO_Errno: 1236 Last_IO_Error: Got fatal error 1236 from master when reading data from binary log: 'Could not find first log file name in binary log index file'
+* 解決方式
+``
+從庫
+停止主從關係
+mysql>stop slave;
+主庫
+重新整理binlog日誌
+mysql>flush logs;
+檢視binlog和pos號
+mysql>show master status;
+例：mysql-bin.000015,pos為120。
+從庫
+執行命令，使binlog和pos對應主庫
+mysql>change master to master_log_file='mysql-bin.000015',master_log_pos=150;
+開啟主從服務
+mysql>start slave;
+檢視主從狀態
+mysql>show slave status\G;
+
+如果這時的IO執行緒還為NO，還報error1236，可能是因為主庫伺服器重啟所致，找不到binlog的pos號。
+或者因為binlog過舊，因為binlog日誌預設設定為保留七天。
+
+```
 
 ## 補充:
 ***
