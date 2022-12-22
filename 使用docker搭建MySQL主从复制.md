@@ -132,6 +132,13 @@ CHANGE MASTER TO MASTER_HOST='Master主機位置', MASTER_USER='主從架構使�
 7. 重新啟動 Slave 輸入： start slave;
 8. 確認同步狀態： SHOW SLAVE STATUS\G，如果沒看到任何 Error 資訊，就代表成功囉！
 ```
+* ex
+```
+CHANGE MASTER TO MASTER_HOST='Master主機位置', MASTER_USER='主從架構使用者帳號', MASTER_PASSWORD='主從架構使用者密碼', 
+MASTER_LOG_FILE='m1ysql-bin.檔案編號', MASTER_LOG_POS=檔案讀取序列號;
+```
+
+
 ***
 >Last_IO_Errno: 1236 Last_IO_Error: Got fatal error 1236 from master when reading data from binary log: 'Could not find first log file name in binary log index file'
 * 解決方式
