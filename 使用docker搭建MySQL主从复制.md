@@ -135,7 +135,7 @@ CHANGE MASTER TO MASTER_HOST='Master主機位置', MASTER_USER='主從架構使�
 ***
 >Last_IO_Errno: 1236 Last_IO_Error: Got fatal error 1236 from master when reading data from binary log: 'Could not find first log file name in binary log index file'
 * 解決方式
-``
+```
 從庫
 停止主從關係
 mysql>stop slave;
