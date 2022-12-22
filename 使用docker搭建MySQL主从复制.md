@@ -1,4 +1,4 @@
-# [mysql主從複製說明]()
+# [mysql主從複製說明](https://github.com/daniel-qa/SRE/wiki/mysql%E4%B8%BB%E5%BE%9E%E8%A4%87%E8%A3%BD%E8%AA%AA%E6%98%8E)
 # [使用docker搭建MySQL主从复制](https://www.cnblogs.com/ludangxin/p/16358928.html)
 
 ## Master节点
