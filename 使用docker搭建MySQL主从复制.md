@@ -139,14 +139,10 @@ CHANGE MASTER TO MASTER_HOST='Master主機位置', MASTER_USER='主從架構使�
 
 ## 補充:
 ***
-*在mysql数据库中，查看log_bin系统变量的设置
-```
-show variables like 'log_bin';
-```
+
 binary log是以mysql-bin开头的，然后点后面是binary log的序号。
 
-
-## 查看 log-bin 參睥
+## 查看 log-bin 參數
 
 1. 由 my.cnf 查看 log-bin参数
 ```
