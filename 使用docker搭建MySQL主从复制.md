@@ -144,3 +144,27 @@ CHANGE MASTER TO MASTER_HOST='Master主機位置', MASTER_USER='主從架構使�
 show variables like 'log_bin';
 ```
 binary log是以mysql-bin开头的，然后点后面是binary log的序号。
+
+
+## 查看 log-bin 參睥
+
+1. 由 my.cnf 查看 log-bin参数
+```
+[mysql@redhat6 ~]$ grep "log-bin" /etc/my.cnf 
+```
+輸出
+```
+log-bin=/mysql/data/mysql-bin/mysql-bin   #定义binary log所在的目录及bin log以什么名字开始。
+#log-bin=mysql-bin
+```
+2.在mysql数据库中，查看log_bin系统变量的设置
+```
+mysql> show variables like 'log_bin';
++---------------+-------+
+| Variable_name | Value |
++---------------+-------+
+| log_bin       | ON    |
++---------------+-------+
+1 row in set (0.00 sec)
+```
+以上的设置，表示数据库已经开启了binary log.
