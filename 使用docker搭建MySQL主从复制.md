@@ -139,7 +139,6 @@ CHANGE MASTER TO MASTER_HOST='192.168.1.215', MASTER_USER='slave', MASTER_PASSWO
 MASTER_LOG_FILE='m1ysql-bin.檔案編號', MASTER_LOG_POS=檔案讀取序列號;
 ```
 
-
 ***
 >Last_IO_Errno: 1236 Last_IO_Error: Got fatal error 1236 from master when reading data from binary log: 'Could not find first log file name in binary log index file'
 * 解決方式
@@ -165,6 +164,20 @@ mysql>show slave status\G;
 或者因為binlog過舊，因為binlog日誌預設設定為保留七天。
 
 ```
+***
+> 记录删除失败
+> 在master上删除一条记录，而slave上找不到
+>
+Last_SQL_Error: Could not execute Delete_rows event on table hcy.t1;
+Can't find record in 't1',
+Error_code: 1032; handler error HA_ERR_KEY_NOT_FOUND;
+the event's master log mysql-bin.000006, end_log_pos 254
+
+解决方法：master要删除一条记录，而slave上找不到报错，这种情况主都已经删除了，那么从机可以直接跳过。
+```
+stop slave;set global sql_slave_skip_counter=1;start slave;
+```
+P.S 如果这种情况很多，需要针对这种错误专门写相关脚本。
 
 ## 補充:
 ***
