@@ -168,11 +168,12 @@ mysql>show slave status\G;
 > 记录删除失败
 > 在master上删除一条记录，而slave上找不到
 >
+```
 Last_SQL_Error: Could not execute Delete_rows event on table hcy.t1;
 Can't find record in 't1',
 Error_code: 1032; handler error HA_ERR_KEY_NOT_FOUND;
 the event's master log mysql-bin.000006, end_log_pos 254
-
+```
 解决方法：master要删除一条记录，而slave上找不到报错，这种情况主都已经删除了，那么从机可以直接跳过。
 ```
 stop slave;set global sql_slave_skip_counter=1;start slave;
