@@ -164,3 +164,6 @@ mysql> show variables like 'log_bin';
 1 row in set (0.00 sec)
 ```
 以上的设置，表示数据库已经开启了binary log.
+
+
+* flush logs命令的作用就是关闭当前使用的binary log，然后打开一个新的binary log文件，文件的序号加1.
