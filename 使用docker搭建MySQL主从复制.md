@@ -144,16 +144,18 @@ MASTER_LOG_FILE='m1ysql-bin.檔案編號', MASTER_LOG_POS=檔案讀取序列號;
 >Last_IO_Errno: 1236 Last_IO_Error: Got fatal error 1236 from master when reading data from binary log: 'Could not find first log file name in binary log index file'
 * 解決方式
 ```
-從庫
+*從庫
 停止主從關係
 mysql>stop slave;
-主庫
+
+*主庫
 重新整理binlog日誌
 mysql>flush logs;
 檢視binlog和pos號
 mysql>show master status;
 例：mysql-bin.000015,pos為120。
-從庫
+
+*從庫
 執行命令，使binlog和pos對應主庫
 mysql>change master to master_log_file='mysql-bin.000015',master_log_pos=150;
 開啟主從服務
