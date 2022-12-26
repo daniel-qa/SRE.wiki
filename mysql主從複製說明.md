@@ -57,7 +57,7 @@ system user对应着从库的sql和io进程，因为我们的是主從复制，�
    因为从服务器I/O线程就是读取主服务器 Binlog Dump线程发送的内容并将该数据拷贝到从服务器数据目录中的本地文件
 
 2）我们看到 Slave has read all relay log; waiting for the slave I/O thread to update it，
-   说明这个进程是从库的sql进程，因为从库SQL线程，就是读取中继日志并执行日志中包含的更新。
+   说明这个进程是从库的 sql进程，因为从库SQL线程，就是读取中继日志并执行日志中包含的更新。
 
 3）我们看到 Master has sent all binlog to slave; waiting for binlog to be updated，
    说明这个进程是主库的 Binlog Dump，因为主库的Binlog Dump就是将二进制日志中的内容（binlog)发送到从服务器.
