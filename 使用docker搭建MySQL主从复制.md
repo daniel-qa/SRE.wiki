@@ -140,6 +140,7 @@ MASTER_LOG_FILE='m1ysql-bin.檔案編號', MASTER_LOG_POS=檔案讀取序列號;
 ```
 
 ***
+## 驗證有效
 >Last_IO_Errno: 1236 Last_IO_Error: Got fatal error 1236 from master when reading data from binary log: 'Could not find first log file name in binary log index file'
 * 解決方式
 ```
