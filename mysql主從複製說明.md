@@ -52,6 +52,7 @@ MySQL 使用3个线程来执行复制功能,其中1个在主服务器上，另�
 
 system user对应着从库的sql和io进程，因为我们的是主從复制，所以既有主服务器 Binlog Dump线程，还有从库的 sql 和 io进程，具体如下：
 
+```
 1）我们看到 Waiting for master to send event 的字样，说明这个进程是从库的 io进程，
    因为从服务器I/O线程就是读取主服务器 Binlog Dump线程发送的内容并将该数据拷贝到从服务器数据目录中的本地文件
 
@@ -61,7 +62,7 @@ system user对应着从库的sql和io进程，因为我们的是主從复制，�
 3）我们看到 Master has sent all binlog to slave; waiting for binlog to be updated，
    说明这个进程是主库的 Binlog Dump，因为主库的Binlog Dump就是将二进制日志中的内容（binlog)发送到从服务器.
    并且主库的这个进程一般是由主库新建的特定的用户来完成的，我们这里是 info_syncer  用户。
-
+```
 
 ```
 Relay log，成中文，叫做中继日志
