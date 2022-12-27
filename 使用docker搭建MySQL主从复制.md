@@ -213,3 +213,20 @@ mysql> show variables like 'log_bin';
 
 
 * flush logs命令的作用就是关闭当前使用的binary log，然后打开一个新的binary log文件，文件的序号加1.
+***
+* 確保資料庫一致性，可在 Master Database 先 lock table , 再進行 dump, 再 unlock
+
+ FLUSH TABLES WITH READ LOCK简称(FTWRL)
+```
+ FLUSH TABLES WITH READ LOCK; 
+```
+檢查 Master狀態， show master status; 再執行 mysqldump , 
+
+匯入完成後，再執行 解鎖表
+
+```
+unlock tables;
+```
+
+
+
