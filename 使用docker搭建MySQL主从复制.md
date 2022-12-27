@@ -218,7 +218,7 @@ mysql> show variables like 'log_bin';
 
  FLUSH TABLES WITH READ LOCK简称(FTWRL)
 ```
- FLUSH TABLES WITH READ LOCK; 
+FLUSH TABLES WITH READ LOCK; 
 ```
 檢查 Master狀態， show master status; 再執行 mysqldump , 
 
