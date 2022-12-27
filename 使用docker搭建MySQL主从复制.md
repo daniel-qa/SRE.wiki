@@ -183,7 +183,7 @@ stop slave;set global sql_slave_skip_counter=1;start slave;
 ```
 P.S 如果这种情况很多，需要针对这种错误专门写相关脚本。
 
-[主键重复](https://github.com/daniel-qa/SRE/wiki/%E4%B8%BB%E9%94%AE%E9%87%8D%E5%A4%8D)
+* [主键重复的排除](https://github.com/daniel-qa/SRE/wiki/%E4%B8%BB%E9%94%AE%E9%87%8D%E5%A4%8D)
 
 ## 補充:
 ***
