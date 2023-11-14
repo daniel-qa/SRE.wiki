@@ -1,1 +1,1 @@
-* [專有名詞]
+* [專有名詞](https://github.com/daniel-qa/SRE/wiki/%E5%B0%88%E6%9C%89%E5%90%8D%E8%A9%9E)
