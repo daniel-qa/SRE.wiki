@@ -1,4 +1,4 @@
-### [可觀測資訊]()
+### [可觀測資訊](https://github.com/daniel-qa/SRE/wiki/%E5%8F%AF%E8%A7%80%E6%B8%AC%E8%B3%87%E8%A8%8A)
 
 
 ## Mysql資料庫
